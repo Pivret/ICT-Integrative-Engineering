@@ -1,0 +1,48 @@
+<html>
+<head>
+    <title>Weather</title>
+    <meta charset="utf-8">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<script>
+    let index = 5;
+    let URL = "https://api.openweathermap.org/data/2.5/weather?id=1842943&appid=add98c7efbfccf683b767b85d05c1f5c&units=metric";
+    $.getJSON(URL, function(data){
+        var cityname = data.name;
+        var $minTemp = data.main.temp_min;
+        var $maxTemp = data.main.temp_max;
+        var $cTemp = data.main.temp;
+        var $wIcon = data.weather[0].icon
+        var $realTemp = data.main.feels_like;
+        var $pressure = data.main.pressure;
+        var $now = new Date($.now());
+        var Month = $now.getMonth()+1;
+        var $cDate = $now.getFullYear()+'/'+Month+'/'+$now.getDate()+'/'+$now.getHours()+':'+$now.getMinutes();
+
+        $(".ccity").append(cityname);
+        $(".clowtemp").append($minTemp);
+        $(".ctemp").append($cTemp);
+        $(".chightemp").append($maxTemp);
+        $(".realtemp").append($realTemp);
+        $(".pressure").append($pressure);
+        $(".cicon").append('<img src="https://openweathermap.org/img/wn/'+$wIcon+'@2x.png"/>');
+        $(".time").prepend($cDate);
+        
+    })
+</script>
+
+<body>
+    <h1>weather api</h1>
+    <h1>20233076 임해주</h1>
+    <h2 class="time"> - 날씨 예보</h2>
+    <div class="ccity">도시명: </div>
+    <div class="ctemp">현재 온도: </div>
+    <div class="clowtemp">최저 온도: </div>
+    <div class="chightemp">최고 온도: </div>
+    <div class="realtemp">체감 온도: </div>
+    <div class="pressure">대기압: </div>
+    <div class="cicon">아이콘 : </div>
+    <!-- HTML -->
+</body>
+
+</html>
